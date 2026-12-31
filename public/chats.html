@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>Catfish Chats</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg?v=4">
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chats.css">
+</head>
+<body class="chats-page">
+  <header class="topbar">
+    <h1 class="brand">
+      <svg class="brand-mark" viewBox="78 38 100 181" aria-hidden="true"><path fill="currentColor" d="M91 39L112 55Q128 50 144 55L165 39V82A37 35 0 0 1 91 82Z M98 125H158Q165 125 165 132Q165 139 158 139H98Q91 139 91 132Q91 125 98 125M111 147H145Q146 180 171 196H85Q110 180 111 147M82 204H174L177 218H79Z"/></svg>
+      <span>Catfish Chats<small>made by xhvsh</small></span>
+    </h1>
+    <button class="btn plain" type="button" id="deleteClosed" hidden>Delete closed</button>
+  </header>
+  <main class="chats" id="chats"></main>
+  <p class="chats-none" id="chatsNone">Loading</p>
+  <dialog class="dialog" id="deleteDialog" aria-labelledby="deleteTitle">
+    <h2 id="deleteTitle"></h2>
+    <p>This cannot be undone.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="button" class="btn primary" id="deleteYes">Delete</button>
+    </div>
+  </dialog>
+  <script type="module" src="/chats.js"></script>
+</body>
+</html>

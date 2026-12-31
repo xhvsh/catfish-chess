@@ -1,0 +1,24 @@
+{
+  "name": "catfish-chess",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dashboard and Stockfish bot for the chess app Checkmate",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "sim": "node tools/simulate.js",
+    "engine": "node tools/get-stockfish.js",
+    "release": "node tools/release.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0"
+  },
+  "author": "xhvsh",
+  "license": "SEE LICENSE IN LICENSE"
+}

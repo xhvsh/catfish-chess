@@ -1,0 +1,18 @@
+# Private: account tokens, chats and game history
+data/
+*.log
+.env*
+
+# Working notes, not for the public
+CLAUDE.md
+DESIGN.md
+NOTES.md
+.claude/
+.before-redesign/
+
+# Installed on first start
+node_modules/
+engine/
+
+# Release archives
+release/

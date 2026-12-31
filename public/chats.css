@@ -1,0 +1,27 @@
+/* The Chats page: every chat is a narrow card, all in one row from the left that scrolls sideways. */
+.chats-page { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+.chats { display: flex; gap: var(--gap); flex: 1; min-height: 0; overflow: auto hidden; margin-bottom: 6px; padding: 1px var(--gutter) 10px; }
+.chats:empty { display: none; }
+.chats-none { margin: auto; color: var(--text-200); }
+.chats-none[hidden] { display: none; }
+.talk { display: flex; flex: 0 0 min(100%, 360px); flex-direction: column; min-width: 0; min-height: 0; padding: 16px; border-radius: var(--radius-card); background: var(--bg-300); transition: box-shadow .16s; }
+.talk.fresh { box-shadow: 0 0 0 1px var(--text-100); }
+/* The second line runs below the time and the bin, so it has room for a long name. */
+.talk-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; column-gap: 12px; padding-bottom: 12px; }
+.talk-face { grid-row: 1 / 3; align-self: start; }
+.talk-who { display: contents; }
+.talk-name { grid-area: 1 / 2; min-width: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; }
+.talk-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.talk-sub { grid-area: 2 / 2 / auto / -1; color: var(--text-200); overflow-wrap: anywhere; }
+.talk-until { grid-area: 1 / 3; color: var(--text-200); font-size: 12px; line-height: 20px; }
+#deleteClosed { margin-left: auto; }
+.talk-delete { display: grid; place-items: center; grid-area: 1 / 4; min-width: 28px; height: 28px; margin: -4px -6px; padding: 0 5px; border: 0; border-radius: var(--radius); background: none; color: var(--text-200); transition: color .12s, background .12s; }
+.talk-delete:hover { background: var(--bg-500); color: var(--text-100); }
+.talk-delete.sure { color: var(--error); font-weight: 500; }
+/* The bar runs in the edge of the card, so it takes no room from the messages. */
+.talk .chat-list { gap: 6px; margin-right: -12px; padding-right: 8px; scrollbar-gutter: stable; }
+.talk .chat-list > :first-child { margin-top: auto; }
+.talk .msg { padding: 7px 12px; font-size: 16px; line-height: 22px; }
+.talk.closed .msg-tools { display: none; }
+.talk.closed :is(.talk-face, .talk-name, .talk-sub, .talk-until), .talk.closed .msg { opacity: .7; }
+

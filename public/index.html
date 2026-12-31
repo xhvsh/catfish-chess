@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" data-pieces="staunty">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>Catfish</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg?v=4">
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="waiting">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <h1 class="brand">
+      <svg class="brand-mark" viewBox="78 38 100 181" aria-hidden="true"><path fill="currentColor" d="M91 39L112 55Q128 50 144 55L165 39V82A37 35 0 0 1 91 82Z M98 125H158Q165 125 165 132Q165 139 158 139H98Q91 139 91 132Q91 125 98 125M111 147H145Q146 180 171 196H85Q110 180 111 147M82 204H174L177 218H79Z"/></svg>
+      <span>Catfish<small>made by xhvsh</small></span>
+    </h1>
+    <div class="status" id="statusPill" data-state="offline" role="status"><span id="statusText">Connecting</span></div>
+    <a class="btn plain" id="openChats" href="/chats.html" target="catfish-chats">Chats</a>
+    <button class="btn plain" type="button" id="openSettings" aria-expanded="false" aria-controls="settingsPanel">Settings</button>
+    <button class="btn plain who" type="button" id="openAccounts" aria-expanded="false" aria-controls="accountsPanel">
+      <span class="chip-avatar-slot" id="accountChipAvatar" aria-hidden="true"></span>
+      <span id="accountChip"></span>
+      <svg viewBox="0 0 24 24" class="ico chev" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+    </button>
+    <button class="icon-btn" id="muteBtn" type="button" aria-label="Mute sounds" aria-pressed="false" data-tip="Mute sounds">
+      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>
+    </button>
+    <button class="icon-btn" id="refreshBtn" type="button" title="Refresh profile" aria-label="Refresh profile">
+      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 4v4.500h-4.500"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+      <div class="live">
+        <div class="live-body" id="liveBody">
+          <div class="board-area" id="boardArea">
+            <div class="player-strip top" id="stripTop"></div>
+            <div class="board-row">
+              <div class="evalbar" id="evalBar"><div class="eval-fill" id="evalFill"></div></div>
+              <div class="board-shell">
+                <div class="board" id="board" role="img" aria-label="Chess board"></div>
+                <svg class="arrows" id="arrows" viewBox="0 0 8 8" aria-hidden="true"></svg>
+                <div class="promo" id="promo" role="group" aria-label="Promote to" hidden></div>
+                <div class="result-banner" id="resultBanner" hidden></div>
+              </div>
+            </div>
+            <div class="player-strip bottom" id="stripBottom"></div>
+          </div>
+
+          <div class="card live-side" id="liveSide">
+            <div class="card-head">
+              <h2 id="liveKicker">Live board</h2>
+              <div class="game-meta" id="gameMeta"></div>
+            </div>
+            <div class="live-tags" id="liveTags"></div>
+            <div class="engine-readout">
+              <div class="eval-now">
+                <span class="eval-bot" id="evalBot">0.00</span>
+                <span class="eval-verdict" id="evalVerdict"></span>
+              </div>
+              <div class="eval-meta" id="evalMeta"></div>
+              <div class="search-stats" id="searchStats"></div>
+              <div class="pv" id="pvLine"></div>
+            </div>
+            <div class="copy-row" id="liveCopy"></div>
+            <div class="end-row" id="endRow">
+              <button type="button" class="btn ghost" id="drawBtn"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M11 17l2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><span id="drawText">Offer draw</span></button>
+              <button type="button" class="btn ghost" id="resignBtn"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M5 21V4h14l-3.5 4.5L19 13H5"/></svg>Resign</button>
+            </div>
+            <div class="moves-head">
+              <div class="side-tabs" role="tablist" aria-label="Moves or chat">
+                <button type="button" role="tab" id="tabMoves" aria-controls="moves" aria-selected="true"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Moves</button>
+                <button type="button" role="tab" id="tabChat" aria-controls="chatBox" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg>Chat<b id="chatNew" hidden></b></button>
+              </div>
+              <span id="moveCount">0</span>
+            </div>
+            <div class="moves" id="moves" role="tabpanel" tabindex="0" aria-labelledby="tabMoves"></div>
+            <div class="chat" id="chatBox" role="tabpanel" aria-labelledby="tabChat" hidden>
+              <div class="chat-list" id="chatList" role="log" tabindex="0" aria-label="Messages"></div>
+              <form class="chat-form" id="chatForm" autocomplete="off">
+                <input class="field" id="chatInput" maxlength="500" placeholder="Message" aria-label="Message">
+                <button class="btn primary" id="chatSend" type="submit" disabled>Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- The same layout without a game, so the page never looks empty -->
+        <div class="empty-live" id="emptyLive">
+          <div class="board-area">
+            <div class="player-strip" id="idleTop"></div>
+            <div class="board-row"><div class="evalbar"><div class="eval-fill" style="height:50%"></div></div>
+              <div class="board-shell"><div class="board" id="emptyBoard" aria-hidden="true"></div></div></div>
+            <div class="player-strip" id="idleBottom"></div>
+          </div>
+          <div class="card live-side">
+            <div class="card-head"><h2>Live board</h2></div>
+            <div class="live-tags"><span id="idleMode"></span></div>
+            <div class="engine-readout">
+              <div class="eval-now"><span>0.00</span><span class="eval-verdict" id="idleState"></span></div>
+              <div class="eval-meta">No engine move yet</div>
+              <div class="search-stats">0 nodes</div>
+              <div class="pv"><span class="pv-tag">Best line</span>Shows up during a game</div>
+            </div>
+            <div class="copy-row" id="idleCopy"></div>
+            <div class="end-row">
+              <button type="button" class="btn ghost" disabled><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M11 17l2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg>Offer draw</button>
+              <button type="button" class="btn ghost" disabled><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M5 21V4h14l-3.5 4.5L19 13H5"/></svg>Resign</button>
+            </div>
+            <div class="moves-head">
+              <div class="side-tabs" role="tablist" aria-label="Moves or chat">
+                <button type="button" role="tab" id="idleTabMoves" aria-controls="idleMoves" aria-selected="true"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Moves</button>
+                <button type="button" role="tab" id="idleTabChat" aria-controls="idleChat" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg>Chat</button>
+              </div>
+              <span id="idleCount">0 moves</span>
+            </div>
+            <div class="moves" id="idleMoves" role="tabpanel" aria-labelledby="idleTabMoves"><span class="mv-empty">No moves yet</span></div>
+            <div class="chat" id="idleChat" role="tabpanel" aria-labelledby="idleTabChat" hidden>
+              <div class="chat-list"><p class="chat-none">You can chat once a game starts</p></div>
+              <div class="chat-form">
+                <input class="field" placeholder="Message" aria-label="Message" disabled>
+                <button class="btn primary" type="button" disabled>Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-side">
+        <div class="tiles" aria-label="Statistics">
+          <div class="tile">
+            <div class="tile-label">Rating</div>
+            <div class="tile-value" id="tileLevel"></div>
+            <div class="tile-sub"><span class="delta-chip" id="tileDelta">0</span> <span id="tileStart"></span></div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Peak rating</div>
+            <div class="tile-value" id="tilePeak"></div>
+            <div class="tile-sub" id="tilePeakSub"></div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Games</div>
+            <div class="tile-value" id="tileGames">0</div>
+            <div class="tile-sub" id="tileRecord"></div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Win streak</div>
+            <div class="tile-value" id="tileStreak">0</div>
+            <div class="tile-sub" id="tileStreakSub"></div>
+          </div>
+          <div class="tile wide">
+            <div class="tile-label">Win rate</div>
+            <div class="tile-value" id="tileRate"></div>
+            <div class="tile-sub" id="tileRateSub"></div>
+          </div>
+        </div>
+
+        <div class="mid">
+        <section class="card chart-card">
+          <div class="card-head">
+            <h2>Progress</h2>
+            <div class="seg" id="chartRange" role="group" aria-label="Games in the chart">
+              <button type="button" data-v="20">20</button>
+              <button type="button" data-v="100">100</button>
+              <button type="button" data-v="0" aria-pressed="true">All</button>
+            </div>
+          </div>
+          <div class="rating-chart" id="ratingChart"></div>
+          <div class="form-row"><span>Last 20</span><div class="form-dots" id="formDots"></div></div>
+        </section>
+
+        <section class="card play-card">
+          <div class="modes" id="modes" role="group" aria-label="Time control"></div>
+          <div class="play-actions">
+            <button class="btn primary" id="queueBtn" type="button">Queue</button>
+            <button class="btn ghost" id="cancelBtn" type="button" hidden>Cancel</button>
+          </div>
+          <label class="switch-row" for="autoToggle">
+            <span title="Queues after every game">Auto queue</span>
+            <input type="checkbox" id="autoToggle" class="switch" role="switch">
+          </label>
+        </section>
+        </div>
+
+        <section class="card games-card" aria-label="Games">
+          <div class="card-head">
+            <h2>Games</h2>
+            <span class="muted games-sum" id="gSummary"></span>
+            <input type="search" id="gSearch" class="field" placeholder="Search an opponent" aria-label="Search an opponent" autocomplete="off" spellcheck="false">
+            <button type="button" class="icon-btn" id="gReset" title="Clear the filters" aria-label="Clear the filters" disabled><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="btn ghost" id="gCopyAll" title="Copy the listed games">Copy all as PGN</button>
+          </div>
+          <div class="toolbar">
+            <select id="gResult" aria-label="Result">
+              <option value="">Any result</option>
+              <option value="win">Won</option>
+              <option value="loss">Lost</option>
+              <option value="draw">Drawn</option>
+              <option value="void">Unrated</option>
+            </select>
+            <select id="gSide" aria-label="Side">
+              <option value="">Any side</option>
+              <option value="w">White</option>
+              <option value="b">Black</option>
+            </select>
+            <select id="gMode" aria-label="Time control"></select>
+            <select id="gEnd" aria-label="Ending"></select>
+            <select id="gWhen" aria-label="Date">
+              <option value="">Any date</option>
+              <option value="1">Today</option>
+              <option value="7">7 days</option>
+              <option value="30">30 days</option>
+            </select>
+          </div>
+          <div class="table-wrap" id="gScroll">
+            <table class="games-table">
+              <thead id="gHead"></thead>
+              <tbody id="gBody"></tbody>
+            </table>
+            <button type="button" class="btn ghost more" id="gMore" hidden></button>
+          </div>
+        </section>
+      </div>
+  </main>
+
+  <!-- ui.js puts this in the strip under the board -->
+  <label class="manual-switch" id="manualRow" for="manualToggle" hidden>
+    <input type="checkbox" id="manualToggle" class="switch" role="switch">
+    <span>Stockfish</span>
+  </label>
+
+  <!-- Panels that open over the page -->
+    <section class="panel" id="accountsPanel" aria-label="Accounts" hidden>
+      <section class="account-card" id="accountCard">
+        <div class="card-head"><h2>Accounts</h2><span class="muted" id="accountHint"></span></div>
+        <div class="account-list" id="accountList"><div class="sk-in" role="status" aria-label="Loading accounts"><div class="account-row"><span class="sk account-avatar"></span><div class="account-info"><span class="sk" style="width:120px;height:14px"></span><span class="sk" style="width:170px;height:12px;margin-top:8px"></span></div></div><div class="account-row"><span class="sk account-avatar"></span><div class="account-info"><span class="sk" style="width:96px;height:14px"></span><span class="sk" style="width:150px;height:12px;margin-top:8px"></span></div></div><div class="account-row"><span class="sk account-avatar"></span><div class="account-info"><span class="sk" style="width:110px;height:14px"></span><span class="sk" style="width:160px;height:12px;margin-top:8px"></span></div></div></div></div>
+        <button class="btn ghost" id="queueAllBtn" type="button">Queue all accounts</button>
+      </section>
+      <section class="add-card">
+        <div class="card-head"><h2>Add an account</h2></div>
+        <div class="add-block">
+          <h3>Guest</h3>
+          <div class="add-line">
+            <label class="muted" for="guestLevel">Starting rating</label>
+            <select id="guestLevel">
+              <option value="3000">3000</option>
+              <option value="2000" selected>2000</option>
+              <option value="1600">1600</option>
+              <option value="1200">1200</option>
+              <option value="800">800</option>
+              <option value="400">400</option>
+            </select>
+          </div>
+          <button class="btn ghost" id="newGuestBtn" type="button">Create guest</button>
+        </div>
+        <form class="add-block" id="emailForm" autocomplete="on">
+          <h3>Email</h3>
+          <input class="field" type="email" id="emailInput" name="email" placeholder="Email" aria-label="Email" autocomplete="username" required>
+          <input class="field" type="password" id="emailPassword" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+          <button class="btn ghost" id="emailBtn" type="submit">Sign in</button>
+        </form>
+        <div class="add-block">
+          <h3>Google</h3>
+          <button class="btn ghost" id="googleBtn" type="button">Sign in with Google</button>
+          <p class="hint" id="accountLocalHint" hidden></p>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel" id="settingsPanel" aria-label="Settings" hidden>
+      <section class="set-card">
+        <div class="card-head"><h2>Board</h2><label class="head-switch" for="realTimeMoves" data-tip="Off, every move stays long enough to see"><span>Real time<span class="wide"> moves</span></span><input type="checkbox" id="realTimeMoves" class="switch" role="switch"></label><label class="head-switch" for="darkBoard" data-tip="Easier on the eyes and the screen"><span>Dark<span class="wide"> board</span></span><input type="checkbox" id="darkBoard" class="switch" role="switch"></label></div>
+        <div class="piece-sets" id="pieceSets" role="group" aria-label="Piece set">
+          <button type="button" class="piece-set" data-set="staunty" data-pieces="staunty" aria-pressed="false"><span aria-hidden="true"><i><b class="piece w" data-p="k"></b></i><i class="dark"><b class="piece w" data-p="n"></b></i><i class="dark"><b class="piece b" data-p="q"></b></i><i><b class="piece b" data-p="p"></b></i></span>Staunty</button>
+          <button type="button" class="piece-set" data-set="caliente" data-pieces="caliente" aria-pressed="false"><span aria-hidden="true"><i><b class="piece w" data-p="k"></b></i><i class="dark"><b class="piece w" data-p="n"></b></i><i class="dark"><b class="piece b" data-p="q"></b></i><i><b class="piece b" data-p="p"></b></i></span>Caliente</button>
+          <button type="button" class="piece-set" data-set="mpchess" data-pieces="mpchess" aria-pressed="false"><span aria-hidden="true"><i><b class="piece w" data-p="k"></b></i><i class="dark"><b class="piece w" data-p="n"></b></i><i class="dark"><b class="piece b" data-p="q"></b></i><i><b class="piece b" data-p="p"></b></i></span>Mpchess</button>
+          <button type="button" class="piece-set" data-set="cburnett" data-pieces="cburnett" aria-pressed="false"><span aria-hidden="true"><i><b class="piece w" data-p="k"></b></i><i class="dark"><b class="piece w" data-p="n"></b></i><i class="dark"><b class="piece b" data-p="q"></b></i><i><b class="piece b" data-p="p"></b></i></span>Classic</button>
+          <button type="button" class="piece-set" data-set="merida" data-pieces="merida" aria-pressed="false"><span aria-hidden="true"><i><b class="piece w" data-p="k"></b></i><i class="dark"><b class="piece w" data-p="n"></b></i><i class="dark"><b class="piece b" data-p="q"></b></i><i><b class="piece b" data-p="p"></b></i></span>Merida</button>
+        </div>
+      </section>
+      <section class="set-card">
+        <div class="card-head"><h2>Sounds</h2></div>
+        <div class="set-group">
+          <div class="set-row slide"><label for="soundVolume">Volume</label><input type="range" id="soundVolume" min="0" max="200" step="5" value="100"><output id="soundVolumeOut" for="soundVolume">100%</output></div>
+          <label class="switch-row" for="soundMove"><span>Moving pieces</span><input type="checkbox" id="soundMove" class="switch" role="switch"></label>
+          <label class="switch-row" for="soundChat"><span>New chat message</span><input type="checkbox" id="soundChat" class="switch" role="switch"></label>
+          <label class="switch-row" for="soundTurn"><span>Your turn, with Stockfish off</span><input type="checkbox" id="soundTurn" class="switch" role="switch"></label>
+          <label class="switch-row" for="soundEnd"><span>Game over</span><input type="checkbox" id="soundEnd" class="switch" role="switch"></label>
+          <label class="switch-row" for="soundLow"><span>Ten seconds left</span><input type="checkbox" id="soundLow" class="switch" role="switch"></label>
+        </div>
+      </section>
+      <section class="set-card">
+        <div class="card-head"><h2>Automatic messages</h2><span class="muted">Every account</span></div>
+        <div class="set-group">
+          <label class="set-row" for="autoStart">When a game starts<input class="field" id="autoStart" maxlength="500" placeholder="Nothing" autocomplete="off"></label>
+          <label class="set-row" for="autoEnd">When a game ends<input class="field" id="autoEnd" maxlength="500" placeholder="Nothing" autocomplete="off"></label>
+        </div>
+      </section>
+      <section class="set-card">
+        <div class="card-head"><h2>Engine</h2><span class="muted" id="engineVersion"></span></div>
+        <div class="set-group">
+          <div class="set-row slide"><label for="movetime">Longest think per move</label><input type="range" id="movetime" min="100" max="5000" step="50" value="900"><output id="movetimeOut" for="movetime">900 ms</output></div>
+          <div class="set-row slide"><label for="analysis">Analysis on the opponent's turn</label><input type="range" id="analysis" min="0" max="2000" step="50" value="350"><output id="analysisOut" for="analysis">350 ms</output></div>
+          <label class="set-row" for="threads">Threads<input class="field" type="number" id="threads" min="1" max="32" value="2"></label>
+          <label class="set-row" for="hash">Memory in MB<input class="field" type="number" id="hash" min="16" max="2048" step="16" value="256"></label>
+        </div>
+      </section>
+      <details class="set-card set-group log-card">
+        <summary>Event log<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="log-list" id="logList"></div>
+      </details>
+    </section>
+
+  <!-- app.js still writes to these. ui.js shows the same data in its own layout. -->
+  <div hidden>
+    <span id="engineChip"></span><span id="liveDot"></span><span id="evalBig"></span><span id="playHint"></span>
+    <span id="wdlBar"><i></i><i></i><i></i></span><span id="chartDelta"></span><div id="chart"></div>
+    <span id="historyCount"></span><table id="historyTable"><tbody id="historyBody"></tbody></table><span id="clockNow"></span>
+  </div>
+
+  <dialog class="dialog detail" id="gDetail" aria-label="Game"></dialog>
+  <dialog class="dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Remove this account?</h2>
+    <p>Its games stay on this PC and come back when you sign in again.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="button" class="btn primary" id="confirmYes">Remove</button>
+    </div>
+  </dialog>
+  <!-- One question for resigning and draws, ui.js fills in the words -->
+  <dialog class="dialog" id="askDialog" aria-labelledby="askTitle" aria-describedby="askText">
+    <h2 id="askTitle"></h2>
+    <p id="askText"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn ghost" data-close>Keep playing</button>
+      <button type="button" class="btn primary" id="askYes"></button>
+    </div>
+  </dialog>
+  <dialog class="dialog" id="pictureDialog" aria-labelledby="pictureTitle" aria-describedby="pictureText">
+    <h2 id="pictureTitle">Profile</h2>
+    <p id="pictureText"></p>
+    <div class="picture-box">
+      <canvas id="pictureCanvas" width="512" height="512" hidden></canvas>
+      <img id="pictureNow" alt="Current picture" referrerpolicy="no-referrer" hidden>
+      <span id="pictureNone" hidden>No picture yet</span>
+    </div>
+    <label class="name-row" id="nameRow">Name
+      <input type="text" class="field" id="nameInput" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </label>
+    <p class="picture-error" id="pictureError" role="alert" hidden></p>
+    <input type="file" id="pictureFile" accept="image/*" hidden>
+    <div class="dialog-actions">
+      <button type="button" class="btn ghost" data-close>Close</button>
+      <button type="button" class="btn ghost danger" id="pictureRemove">Remove</button>
+      <button type="button" class="btn primary" id="picturePick">Choose a picture</button>
+      <button type="button" class="btn primary" id="pictureSave" hidden>Save</button>
+    </div>
+  </dialog>
+  <div class="offer" id="drawOffer" role="alert" hidden>
+    <span id="offerText"></span>
+    <button type="button" class="btn ghost small" id="offerNo">Decline</button>
+    <button type="button" class="btn primary small" id="offerYes">Accept</button>
+  </div>
+  <div class="tip" id="tip" role="tooltip"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/accounts.js"></script>
+  <script type="module" src="/ui.js"></script>
+  <script type="module" src="/picture.js"></script>
+  <script type="module" src="/leaderboard.js"></script>
+</body>
+</html>

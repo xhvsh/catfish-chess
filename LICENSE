@@ -1,0 +1,38 @@
+Catfish Chess License
+Version 1.0
+
+Copyright (c) 2026 xhvsh. All rights reserved.
+
+This is not an open source license. The source is public so that people can read it, use the program and help
+improve it.
+
+1. What you may do
+   a. Read the source.
+   b. Download and run unmodified copies for your own personal, non-commercial use.
+   c. Fork the repository on GitHub and change that fork only to prepare a contribution to the original
+      repository, and run the changed copy to test that contribution.
+   d. Open issues and pull requests.
+
+2. What you may not do without written permission from the copyright holder
+   a. Use the code, the design or any part of them in another project.
+   b. Publish, share, sell, rent, host or sublicense the program or a changed version of it, other than in a fork
+      allowed by 1c.
+   c. Make another product or service from it.
+   d. Remove or change copyright and license notices.
+   e. Use the name Catfish Chess or its logo for something else.
+
+3. Contributions
+   You keep the copyright in what you contribute. By opening a pull request you confirm that you may contribute it,
+   and you give the copyright holder a permanent, worldwide, free, irrevocable and transferable license to use,
+   change, publish and relicense it as part of this project.
+
+4. Third-party parts
+   The parts listed in THIRD_PARTY.md belong to their authors and stay under their own licenses. Nothing here limits
+   the rights those licenses give you. Nothing here limits rights you have by law or under GitHub's Terms of Service.
+
+5. End of the license
+   Your rights under this license end if you break it. You must then delete your copies.
+
+6. No warranty
+   THE PROGRAM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE EXTENT THE LAW ALLOWS, THE COPYRIGHT HOLDER IS
+   NOT LIABLE FOR ANY CLAIM OR DAMAGE FROM ITS USE, INCLUDING THE LOSS OF AN ACCOUNT, A RATING OR DATA.

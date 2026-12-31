@@ -1,0 +1,89 @@
+/* Rankings panel. Uses the page's design tokens. */
+
+#openRankings { white-space: nowrap; }
+#rankingsPanel { width: min(920px, 100vw - 2 * var(--gutter)); overflow: auto; }
+
+.lb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 32px; margin-bottom: 12px; }
+.lb-title { display: flex; align-items: baseline; gap: 16px; min-width: 0; }
+.lb-meta { display: flex; gap: 16px; color: var(--text-200); white-space: nowrap; }
+.lb-live { order: 2; }
+.lb-dot, #rankingsPanel:has(.sk) .lb-live { display: none; }
+.lb-live[data-state="stale"] { color: var(--warning); }
+.lb-live[data-state="error"] { color: var(--error); }
+.lb-refresh[aria-busy="true"] .ico { animation: turn .7s linear infinite; }
+
+.lb-body { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.lb-body > .lb-warn, .lb-body > .lb-empty { grid-column: 1 / -1; }
+.lb-body h3 { font-size: 14px; font-weight: 500; }
+.lb-note { color: var(--text-200); text-wrap: pretty; }
+.lb-warn { color: var(--warning); }
+
+/* You */
+.lb-you-card { display: flex; flex-direction: column; gap: 20px; padding: 16px; border-radius: var(--radius-card); background: var(--bg-200); }
+.lb-me { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.lb-me-id { display: grid; min-width: 0; }
+.lb-me-id strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 600; }
+.lb-me-id span { color: var(--text-200); }
+.lb-places { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.lb-places th { font-weight: 400; color: var(--text-200); text-align: left; }
+.lb-places thead th { padding-bottom: 4px; }
+.lb-places tbody th { max-width: 84px; padding-right: 12px; overflow: hidden; text-overflow: ellipsis; }
+.lb-places tbody th, .lb-places tbody td { height: 48px; border-top: 1px solid rgba(255, 255, 255, .08); vertical-align: middle; }
+.lb-places tbody td { padding-right: 12px; font-size: 16px; font-weight: 500; color: var(--text-200); }
+.lb-places tbody td:last-child { padding-right: 0; font-weight: 600; color: var(--text-100); }
+.lb-delta { margin-left: 8px; font-size: 13px; font-weight: 500; }
+.lb-delta.up { color: var(--success); }
+.lb-delta.down { color: var(--error); }
+.lb-better dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.lb-better dt { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.02em; color: var(--text-100); }
+.lb-better dd { margin: 0; color: var(--text-200); }
+.lb-you-card .lb-note { margin-top: auto; }
+
+/* Top players */
+.lb-leaders { min-width: 0; }
+.lb-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 36px; margin-bottom: 8px; white-space: nowrap; }
+.lb-card-head h3 span { color: var(--text-200); font-weight: 400; }
+.lb-list { margin: 0; padding: 0; list-style: none; }
+.lb-row { display: grid; grid-template-columns: 52px 24px minmax(0, 1fr) 28px 84px 48px; align-items: center; gap: 9px; height: 36px; padding: 0 12px 0 0; border-radius: var(--radius); white-space: nowrap; }
+.lb-rank { text-align: right; color: var(--text-200); }
+.lb-player { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.lb-player-name { color: var(--text-100); overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.lb-cc, .lb-wins { color: var(--text-200); }
+.lb-wins, .lb-rating { text-align: right; }
+.lb-rating { font-weight: 600; }
+.lb-row.you { background: var(--bot, #667a99); color: #fff; }
+.lb-row.you .lb-rank, .lb-row.you .lb-cc, .lb-row.you .lb-wins { color: #fff; }
+.lb-you { flex: none; padding: 0 6px; border-radius: 4px; background: #fff; color: #000; font-size: 12px; line-height: 18px; font-weight: 600; }
+.lb-mine { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .12); }
+.lb-mine .lb-row { height: 40px; }
+
+.lb-avatar { width: 24px; height: 24px; flex: none; overflow: hidden; border-radius: 4px; background: var(--bg-400); color: var(--text-100); font-size: 12px; font-weight: 500; }
+.lb-avatar.avatar-fallback[data-initial]::before { content: attr(data-initial); grid-area: 1 / 1; }
+.lb-avatar img { display: block; position: relative; z-index: 1; grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; }
+.lb-avatar.lg { width: 44px; height: 44px; border-radius: var(--radius); font-size: 16px; }
+
+/* Loading and errors */
+.lb-empty { display: grid; gap: 12px; justify-items: center; align-content: center; min-height: 460px; text-align: center; color: var(--text-200); }
+.lb-sk-id, .lb-sk-note { gap: 8px; }
+.lb-sk-pct { display: grid; gap: 8px; height: 48px; align-content: center; }
+.lb-sk-tabs { width: 200px; height: 36px; border-radius: var(--radius); }
+.lb-sk-note { display: grid; }
+.lb-sk-note .sk { max-width: 100%; }
+
+@media (max-width: 860px) {
+  .lb-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .lb-mine { position: sticky; bottom: -16px; z-index: 2; margin: 8px -16px -16px; padding: 8px 16px 16px; background: var(--bg-300); }
+  .lb-live { display: none; }
+  .lb-row { grid-template-columns: 46px 24px minmax(0, 1fr) 24px 44px; gap: 8px; padding-right: 8px; }
+  .lb-wins { display: none; }
+}
+/* With Rankings in the header, a phone has room for the account picture only. */
+@media (max-width: 480px) {
+  .lb-sk-tabs { width: 104px; }
+  #accountChip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-refresh[aria-busy="true"] .ico { animation: none; }
+}
