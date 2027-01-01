@@ -38,8 +38,8 @@ Pick a time control and press **Queue**. Turn on **Auto queue** to keep playing.
 
 ## Can I get banned?
 
-No. Checkmate has no ban system, so you cannot lose your account. In rare cases, if you really overdo it, your Elo might
-be reset or you might be left out of the leaderboards. You can still play as before.
+Yes. Checkmate can block your account, and you can then no longer play on it. Your Elo might also be reset, or you might be
+left out of the leaderboards.
 
 ## Your data
 
